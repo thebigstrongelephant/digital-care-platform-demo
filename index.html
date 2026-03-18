@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数字关爱平台 - 活动详情</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+        'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      font-size: 14px;
+    }
+
+    /* ========== 顶部导航栏 ========== */
+    .top-header {
+      height: 56px;
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      position: relative;
+    }
+
+    .logo-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .collapse-icon {
+      margin-left: 8px;
+      cursor: pointer;
+      color: #999;
+      font-size: 18px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-link {
+      color: #666;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .header-link:hover {
+      color: #1890ff;
+    }
+
+    .notification-icon {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .avatar-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ff6b35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      position: relative;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: #52c41a;
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 8px;
+      line-height: 1;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 24px;
+      background: #e8e8e8;
+    }
+
+    .team-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .team-label {
+      color: #1890ff;
+      cursor: pointer;
+    }
+
+    .user-dropdown {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .user-dropdown .arrow {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* ========== 左侧菜单 ========== */
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      bottom: 0;
+      border-right: 1px solid #e8e8e8;
+      overflow-y: auto;
+      z-index: 50;
+    }
+
+    .sidebar-logo {
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    .sidebar-logo svg {
+      width: 80px;
+      height: 80px;
+    }
+
+    .menu-group {
+      margin-bottom: 8px;
+    }
+
+    .menu-group-title {
+      padding: 12px 24px 8px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .menu-item:hover {
+      background: #e6f7ff;
+      color: #1890ff;
+    }
+
+    .menu-item .icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+    }
+
+    .menu-item:hover .icon {
+      color: #1890ff;
+    }
+
+    .menu-item .badge {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .menu-item .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff4d4f;
+    }
+
+    .menu-item .badge-text {
+      font-size: 12px;
+      color: #ff4d4f;
+    }
+
+    /* ========== 主内容区 ========== */
+    .main-content {
+      margin-left: 220px;
+      margin-top: 56px;
+      padding: 0;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* 面包屑 */
+    .breadcrumb {
+      padding: 16px 24px;
+      font-size: 14px;
+      color: #999;
+      background: #fff;
+    }
+
+    .breadcrumb a {
+      color: #999;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: #1890ff;
+    }
+
+    .breadcrumb .separator {
+      margin: 0 8px;
+      color: #ccc;
+    }
+
+    .breadcrumb .current {
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* 活动头部信息 */
+    .activity-header {
+      background: #fff;
+      padding: 0 24px 24px;
+    }
+
+    .activity-header-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .activity-logo {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+    }
+
+    .activity-logo svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .activity-info {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+    }
+
+    .activity-title-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .activity-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .activity-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .activity-status .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d9d9d9;
+      border: 1px solid #999;
+    }
+
+    .activity-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 20px;
+      border-radius: 4px;
+      border: 1px solid #d9d9d9;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #1890ff;
+      color: #fff;
+      border-color: #1890ff;
+    }
+
+    .btn-primary:hover {
+      background: #40a9ff;
+      border-color: #40a9ff;
+    }
+
+    .btn-outline {
+      color: #1890ff;
+      border-color: #1890ff;
+    }
+
+    .btn-outline:hover {
+      color: #40a9ff;
+      border-color: #40a9ff;
+    }
+
+    .btn-default:hover {
+      color: #1890ff;
+      border-color: #1890ff;
+    }
+
+    .btn .arrow-down {
+      font-size: 10px;
+    }
+
+    /* Tab 栏 */
+    .tab-bar {
+      background: #fff;
+      padding: 0 24px;
+      border-bottom: 1px solid #e8e8e8;
+      margin-top: 12px;
+    }
+
+    .tab-list {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .tab-item {
+      padding: 12px 0;
+      font-size: 14px;
+      color: #666;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .tab-item:hover {
+      color: #1890ff;
+    }
+
+    .tab-item.active {
+      color: #1890ff;
+      font-weight: 500;
+    }
+
+    .tab-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #1890ff;
+    }
+
+    /* 内容区域 */
+    .content-area {
+      padding: 24px;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 24px;
+    }
+
+    /* 搜索区域 */
+    .search-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .search-label {
+      font-size: 14px;
+      color: #333;
+      white-space: nowrap;
+    }
+
+    .search-input {
+      flex: 1;
+      max-width: 380px;
+      height: 36px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: #1890ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+    }
+
+    .search-input::placeholder {
+      color: #bfbfbf;
+    }
+
+    .search-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-search {
+      background: #1890ff;
+      color: #fff;
+      border-color: #1890ff;
+      padding: 8px 20px;
+    }
+
+    .btn-search:hover {
+      background: #40a9ff;
+    }
+
+    .btn-reset {
+      padding: 8px 20px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .btn-brand-store-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-brand-store {
+      background: #fff;
+      color: #1890ff;
+      border: 2px solid #1890ff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: all 0.2s;
+      position: relative;
+      z-index: 2;
+      animation: btn-glow 2s ease-in-out infinite;
+    }
+
+    .btn-brand-store:hover {
+      background: #e6f7ff;
+      animation: none;
+      box-shadow: 0 0 0 4px rgba(24, 144, 255, 0.15);
+    }
+
+    /* 脉冲光圈动画 */
+    @keyframes btn-glow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(24, 144, 255, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(24, 144, 255, 0);
+      }
+    }
+
+    /* 引导箭头 */
+    .guide-arrow {
+      position: absolute;
+      top: -44px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: arrow-bounce 1.5s ease-in-out infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .guide-arrow .guide-text {
+      background: #1890ff;
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+    }
+
+    .guide-arrow .arrow-down-icon {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid #1890ff;
+    }
+
+    @keyframes arrow-bounce {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-6px);
+      }
+    }
+
+    /* 关闭引导的按钮 */
+    .guide-dismiss {
+      position: absolute;
+      top: -48px;
+      right: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #999;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      line-height: 1;
+    }
+
+    .guide-dismiss:hover {
+      background: #666;
+    }
+
+    .btn-new {
+      background: #1890ff;
+      color: #fff;
+      border-color: #1890ff;
+      padding: 8px 20px;
+      white-space: nowrap;
+    }
+
+    .btn-new:hover {
+      background: #40a9ff;
+    }
+
+    /* 表格 */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: #fafafa;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 500;
+      color: #333;
+      border-bottom: 1px solid #e8e8e8;
+      font-size: 14px;
+    }
+
+    tbody td {
+      padding: 16px;
+      border-bottom: 1px solid #e8e8e8;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .action-link {
+      color: #1890ff;
+      cursor: pointer;
+      text-decoration: none;
+      margin-right: 16px;
+    }
+
+    .action-link:hover {
+      color: #40a9ff;
+    }
+
+    /* 分页 */
+    .pagination-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .total-text {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-size-select {
+      height: 32px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      padding: 0 8px;
+      font-size: 14px;
+      color: #333;
+      outline: none;
+    }
+
+    .page-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .page-btn:hover {
+      border-color: #1890ff;
+      color: #1890ff;
+    }
+
+    .page-btn.active {
+      background: #1890ff;
+      color: #fff;
+      border-color: #1890ff;
+    }
+
+    .page-btn.disabled {
+      color: #d9d9d9;
+      cursor: not-allowed;
+    }
+
+    .page-jump {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .page-jump input {
+      width: 48px;
+      height: 32px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* ========== 品牌门店核销点相关表格 ========== */
+    .brand-store-section {
+      margin-top: 24px;
+      border-top: 1px solid #e8e8e8;
+      padding-top: 24px;
+    }
+
+    .brand-store-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-store-title .count {
+      font-size: 12px;
+      color: #999;
+      font-weight: normal;
+    }
+
+    .brand-store-card {
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: box-shadow 0.2s;
+    }
+
+    .brand-store-card:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand-store-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #f0f5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .brand-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .brand-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .brand-store-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      padding: 4px 12px;
+      font-size: 12px;
+      border-radius: 4px;
+    }
+
+    .btn-danger-link {
+      color: #ff4d4f;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 14px;
+    }
+
+    .btn-danger-link:hover {
+      color: #ff7875;
+    }
+
+    .empty-brand {
+      text-align: center;
+      padding: 32px;
+      color: #999;
+      font-size: 14px;
+    }
+
+    /* ========== 弹窗 ========== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 8px;
+      width: 680px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-header {
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: #999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+
+    .modal-close:hover {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #e8e8e8;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* 步骤指示器 */
+    .steps {
+      display: flex;
+      align-items: center;
+      margin-bottom: 28px;
+      justify-content: center;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .step.active {
+      color: #1890ff;
+    }
+
+    .step.completed {
+      color: #52c41a;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #d9d9d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .step.active .step-number {
+      border-color: #1890ff;
+      background: #1890ff;
+      color: #fff;
+    }
+
+    .step.completed .step-number {
+      border-color: #52c41a;
+      background: #52c41a;
+      color: #fff;
+    }
+
+    .step-connector {
+      width: 80px;
+      height: 2px;
+      background: #d9d9d9;
+      margin: 0 12px;
+    }
+
+    .step-connector.active {
+      background: #1890ff;
+    }
+
+    .step-connector.completed {
+      background: #52c41a;
+    }
+
+    /* 选择列表 */
+    .selection-group {
+      margin-bottom: 20px;
+    }
+
+    .selection-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .selection-title .required {
+      color: #ff4d4f;
+    }
+
+    .selection-search {
+      margin-bottom: 12px;
+    }
+
+    .selection-search input {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .selection-search input:focus {
+      border-color: #1890ff;
+    }
+
+    .selection-list {
+      border: 1px solid #e8e8e8;
+      border-radius: 4px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .selection-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .selection-item:last-child {
+      border-bottom: none;
+    }
+
+    .selection-item:hover {
+      background: #f5f5f5;
+    }
+
+    .selection-item.selected {
+      background: #e6f7ff;
+    }
+
+    .checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #d9d9d9;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .checkbox.checked {
+      background: #1890ff;
+      border-color: #1890ff;
+    }
+
+    .checkbox.checked::after {
+      content: '✓';
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .selection-item-info {
+      flex: 1;
+    }
+
+    .selection-item-name {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .selection-item-desc {
+      font-size: 12px;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    .selection-item-tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #f0f5ff;
+      color: #1890ff;
+    }
+
+    /* 确认预览 */
+    .confirm-preview {
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .confirm-preview-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .confirm-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #f0f5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .confirm-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .confirm-subtitle {
+      font-size: 13px;
+      color: #999;
+    }
+
+    .confirm-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .confirm-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .confirm-detail-label {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .confirm-detail-value {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* Toast 通知 */
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-success {
+      color: #52c41a;
+    }
+
+    .toast-icon {
+      font-size: 18px;
+    }
+
+    .toast-text {
+      font-size: 14px;
+      color: #333;
+    }
+
+    /* SVG icons */
+    .svg-icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="top-header">
+  <div class="header-left">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="16" r="8" fill="#ff4d4f"/>
+        <circle cx="14" cy="10" r="4" fill="#ff4d4f"/>
+        <circle cx="26" cy="10" r="4" fill="#ff4d4f"/>
+        <circle cx="20" cy="6" r="3" fill="#ff4d4f"/>
+        <ellipse cx="17" cy="14" rx="1.5" ry="2" fill="#fff"/>
+        <ellipse cx="23" cy="14" rx="1.5" ry="2" fill="#fff"/>
+        <path d="M16 18 Q20 22 24 18" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-text">数字关爱平台</span>
+    <span class="collapse-icon">⇆</span>
+  </div>
+  <div class="header-right">
+    <span class="header-link">帮助中心</span>
+    <span class="notification-icon">
+      <span>🔔</span>
+      <span>(0/0)</span>
+    </span>
+    <div class="avatar">
+      <span style="font-size: 10px;">Hi~</span>
+    </div>
+    <div class="header-divider"></div>
+    <div class="team-info">
+      <span class="team-label">团队</span>
+      <span>数字关爱平台测试1</span>
+    </div>
+    <div class="header-divider"></div>
+    <div class="user-dropdown">
+      <span>团队管理员-🌟小事一桩</span>
+      <span class="arrow">∨</span>
+    </div>
+  </div>
+</header>
+
+<!-- 左侧菜单 -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="32" r="16" fill="#ff4d4f"/>
+      <circle cx="28" cy="20" r="8" fill="#ff4d4f"/>
+      <circle cx="52" cy="20" r="8" fill="#ff4d4f"/>
+      <circle cx="40" cy="12" r="6" fill="#ff4d4f"/>
+      <ellipse cx="34" cy="28" rx="3" ry="4" fill="#fff"/>
+      <ellipse cx="46" cy="28" rx="3" ry="4" fill="#fff"/>
+      <path d="M32 36 Q40 44 48 36" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="menu-group">
+    <div class="menu-group-title">团队管理</div>
+    <a class="menu-item" href="#">
+      <span class="icon">👥</span>
+      <span>团队概览</span>
+    </a>
+    <a class="menu-item" href="#">
+      <span class="icon">📋</span>
+      <span>团队信息</span>
+    </a>
+    <a class="menu-item" href="#">
+      <span class="icon">👨‍👩‍👧‍👦</span>
+      <span>团队成员</span>
+    </a>
+    <a class="menu-item" href="#">
+      <span class="icon">📊</span>
+      <span>商户号</span>
+      <span class="badge">
+        <span class="dot"></span>
+        <span class="badge-text">配置需更新</span>
+      </span>
+    </a>
+    <a class="menu-item" href="#">
+      <span class="icon">📝</span>
+      <span>捐赠方列表</span>
+    </a>
+  </div>
+
+  <div class="menu-group">
+    <div class="menu-group-title">商家管理</div>
+    <a class="menu-item" href="#">
+      <span class="icon">🏪</span>
+      <span>商家列表</span>
+    </a>
+    <a class="menu-item" href="#">
+      <span class="icon">✅</span>
+      <span>商家审核</span>
+    </a>
+  </div>
+
+  <div class="menu-group">
+    <div class="menu-group-title">资源包管理</div>
+    <a class="menu-item" href="#">
+      <span class="icon">📦</span>
+      <span>创建资源包</span>
+    </a>
+    <a class="menu-item" href="#">
+      <span class="icon">📋</span>
+      <span>资源包列表</span>
+    </a>
+  </div>
+
+  <div class="menu-group">
+    <div class="menu-group-title">活动管理</div>
+    <a class="menu-item" href="#">
+      <span class="icon">➕</span>
+      <span>发起新活动</span>
+    </a>
+  </div>
+</aside>
+
+<!-- 主内容 -->
+<main class="main-content">
+  <!-- 面包屑 -->
+  <div class="breadcrumb">
+    <a href="#">发起的活动</a>
+    <span class="separator">＞</span>
+    <span class="current">活动详情</span>
+  </div>
+
+  <!-- 活动头部 -->
+  <div class="activity-header">
+    <div class="activity-header-inner">
+      <div class="activity-logo">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="32" r="16" fill="#ff4d4f"/>
+          <circle cx="28" cy="20" r="8" fill="#ff4d4f"/>
+          <circle cx="52" cy="20" r="8" fill="#ff4d4f"/>
+          <circle cx="40" cy="12" r="6" fill="#ff4d4f"/>
+          <ellipse cx="34" cy="28" rx="3" ry="4" fill="#fff"/>
+          <ellipse cx="46" cy="28" rx="3" ry="4" fill="#fff"/>
+          <path d="M32 36 Q40 44 48 36" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-title-area">
+          <h1 class="activity-title">天府五街35爱心帮帮卡活动</h1>
+          <span class="activity-status">
+            <span class="dot"></span>
+            <span>已结束</span>
+          </span>
+        </div>
+        <div class="activity-actions">
+          <button class="btn btn-primary">
+            <span>✏️</span>
+            编辑活动
+          </button>
+          <button class="btn btn-outline">
+            查看详情
+            <span class="arrow-down">∨</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 栏 -->
+  <div class="tab-bar">
+    <ul class="tab-list">
+      <li class="tab-item" onclick="switchTab(this)">活动数据</li>
+      <li class="tab-item active" onclick="switchTab(this)">领取点管理</li>
+      <li class="tab-item" onclick="switchTab(this)">卡券管理</li>
+      <li class="tab-item" onclick="switchTab(this)">受益人管理</li>
+      <li class="tab-item" onclick="switchTab(this)">反馈收集</li>
+    </ul>
+  </div>
+
+  <!-- 内容区域 -->
+  <div class="content-area">
+    <div class="content-card">
+      <!-- 搜索栏 -->
+      <div class="search-area">
+        <span class="search-label">领取点</span>
+        <input type="text" class="search-input" placeholder="请输入您要搜索的领取点名称">
+        <div class="search-buttons">
+          <button class="btn btn-search">搜索</button>
+          <button class="btn btn-reset btn-default">重置</button>
+        </div>
+        <div class="action-buttons">
+          <div class="btn-brand-store-wrapper" id="brandStoreGuide">
+            <div class="guide-arrow" id="guideArrow">
+              <span class="guide-text">👆 点击这里关联核销点</span>
+              <span class="arrow-down-icon"></span>
+            </div>
+            <button class="guide-dismiss" id="guideDismiss" onclick="dismissGuide(event)">✕</button>
+            <button class="btn-brand-store" onclick="openBrandStoreModal()">
+              关联品牌门店核销点
+            </button>
+          </div>
+          <button class="btn btn-new btn-primary">新建领取点</button>
+        </div>
+      </div>
+
+      <!-- 表格 -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">领取点名称</th>
+              <th style="width: 40%;">领取点地址</th>
+              <th style="width: 15%;">人员数量（人）</th>
+              <th style="width: 25%;">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>测试</td>
+              <td>北京市海淀区海淀街道北四环西路66号中国技术…</td>
+              <td>2</td>
+              <td>
+                <a class="action-link">编辑</a>
+                <a class="action-link">删除</a>
+                <a class="action-link">人员管理</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 分页 -->
+      <div class="pagination-area">
+        <span class="total-text">共 1 条数据</span>
+        <div class="pagination">
+          <select class="page-size-select">
+            <option>10 条/页</option>
+            <option>20 条/页</option>
+            <option>50 条/页</option>
+          </select>
+          <button class="page-btn disabled">＜</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn disabled">＞</button>
+          <div class="page-jump">
+            <span>跳至</span>
+            <input type="text" value="1">
+            <span>/ 1 页</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 品牌门店核销点列表 -->
+      <div class="brand-store-section" id="brandStoreSection">
+        <div class="brand-store-title">
+          品牌门店核销点
+          <span class="count" id="brandStoreCount">(0个)</span>
+        </div>
+        <div id="brandStoreList">
+          <div class="empty-brand">暂无关联的品牌门店核销点，请点击上方"关联品牌门店核销点"按钮添加</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 弹窗：关联品牌门店核销点 -->
+<div class="modal-overlay" id="brandStoreModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">关联品牌门店核销点</span>
+      <button class="modal-close" onclick="closeBrandStoreModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- 步骤指示器 -->
+      <div class="steps">
+        <div class="step active" id="step1">
+          <span class="step-number">1</span>
+          <span>选择活动卡券</span>
+        </div>
+        <div class="step-connector" id="connector1"></div>
+        <div class="step" id="step2">
+          <span class="step-number">2</span>
+          <span>选择品牌门店</span>
+        </div>
+        <div class="step-connector" id="connector2"></div>
+        <div class="step" id="step3">
+          <span class="step-number">3</span>
+          <span>确认信息</span>
+        </div>
+      </div>
+
+      <!-- 步骤1: 选择活动卡券 -->
+      <div id="stepContent1">
+        <div class="selection-group">
+          <div class="selection-title">
+            <span class="required">*</span>
+            <span>选择活动卡券</span>
+          </div>
+          <div class="selection-search">
+            <input type="text" placeholder="搜索卡券名称..." oninput="filterCoupons(this.value)">
+          </div>
+          <div class="selection-list" id="couponList">
+            <!-- 卡券列表由 JS 生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤2: 选择品牌门店 -->
+      <div id="stepContent2" style="display: none;">
+        <div class="selection-group">
+          <div class="selection-title">
+            <span class="required">*</span>
+            <span>选择品牌门店</span>
+          </div>
+          <div class="selection-search">
+            <input type="text" placeholder="搜索品牌或门店名称..." oninput="filterStores(this.value)">
+          </div>
+          <div class="selection-list" id="storeList">
+            <!-- 门店列表由 JS 生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤3: 确认信息 -->
+      <div id="stepContent3" style="display: none;">
+        <div class="confirm-preview">
+          <div class="confirm-preview-header">
+            <div class="confirm-icon">🏪</div>
+            <div>
+              <div class="confirm-title" id="confirmBrandName">—</div>
+              <div class="confirm-subtitle">品牌门店核销点预览</div>
+            </div>
+          </div>
+          <div class="confirm-details">
+            <div class="confirm-detail-item">
+              <span class="confirm-detail-label">关联卡券</span>
+              <span class="confirm-detail-value" id="confirmCoupon">—</span>
+            </div>
+            <div class="confirm-detail-item">
+              <span class="confirm-detail-label">品牌名称</span>
+              <span class="confirm-detail-value" id="confirmBrand">—</span>
+            </div>
+            <div class="confirm-detail-item">
+              <span class="confirm-detail-label">门店数量</span>
+              <span class="confirm-detail-value" id="confirmStoreCount">—</span>
+            </div>
+            <div class="confirm-detail-item">
+              <span class="confirm-detail-label">核销方式</span>
+              <span class="confirm-detail-value">线下扫码核销</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-default" id="modalCancelBtn" onclick="closeBrandStoreModal()">取消</button>
+      <button class="btn btn-default" id="modalPrevBtn" onclick="prevStep()" style="display: none;">上一步</button>
+      <button class="btn btn-primary" id="modalNextBtn" onclick="nextStep()">下一步</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon toast-success">✓</span>
+  <span class="toast-text" id="toastText">操作成功</span>
+</div>
+
+<script>
+  // ========== 模拟数据 ==========
+  const coupons = [
+    { id: 1, name: '爱心帮帮卡-餐饮优惠券', desc: '满100减20，适用于餐饮类商家', type: '满减券' },
+    { id: 2, name: '爱心帮帮卡-超市折扣券', desc: '全场商品9折优惠', type: '折扣券' },
+    { id: 3, name: '爱心帮帮卡-日用品抵扣券', desc: '满50减10，适用于日用百货', type: '满减券' },
+    { id: 4, name: '爱心帮帮卡-生鲜专享券', desc: '生鲜品类满80减15', type: '专享券' },
+    { id: 5, name: '爱心帮帮卡-药店关爱券', desc: '药品及保健品9.5折', type: '折扣券' },
+  ];
+
+  const stores = [
+    { id: 1, brand: '永辉超市', name: '永辉超市（天府五街店）', address: '成都市高新区天府五街', storeCount: 12 },
+    { id: 2, brand: '永辉超市', name: '永辉超市（软件园店）', address: '成都市高新区软件园', storeCount: 12 },
+    { id: 3, brand: '711', name: '711（锦城大道店）', address: '成都市高新区锦城大道', storeCount: 18 },
+    { id: 4, brand: '711', name: '711（世纪城店）', address: '成都市高新区世纪城路', storeCount: 18 },
+    { id: 5, brand: '美宜佳', name: '美宜佳（银泰城店）', address: '成都市高新区银泰城', storeCount: 25 },
+    { id: 6, brand: '美宜佳', name: '美宜佳（天府三街店）', address: '成都市高新区天府三街', storeCount: 25 },
+  ];
+
+  // ========== 状态管理 ==========
+  let currentStep = 1;
+  let selectedCoupon = null;
+  let selectedStores = [];
+  let brandStorePoints = []; // 已关联的品牌门店核销点
+
+  // ========== Tab 切换 ==========
+  function switchTab(el) {
+    document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ========== 引导效果 ==========
+  function dismissGuide(e) {
+    e.stopPropagation();
+    const arrow = document.getElementById('guideArrow');
+    const dismiss = document.getElementById('guideDismiss');
+    const btn = document.querySelector('.btn-brand-store');
+    arrow.style.display = 'none';
+    dismiss.style.display = 'none';
+    btn.style.animation = 'none';
+    btn.style.boxShadow = 'none';
+  }
+
+  // ========== 弹窗控制 ==========
+  function openBrandStoreModal() {
+    // 关闭引导
+    dismissGuide(new Event('click'));
+
+    currentStep = 1;
+    selectedCoupon = null;
+    selectedStores = [];
+    updateSteps();
+    renderCoupons(coupons);
+    document.getElementById('brandStoreModal').classList.add('show');
+  }
+
+  function closeBrandStoreModal() {
+    document.getElementById('brandStoreModal').classList.remove('show');
+  }
+
+  // ========== 步骤控制 ==========
+  function updateSteps() {
+    // 更新步骤指示器
+    for (let i = 1; i <= 3; i++) {
+      const step = document.getElementById('step' + i);
+      const content = document.getElementById('stepContent' + i);
+      step.classList.remove('active', 'completed');
+
+      if (i < currentStep) {
+        step.classList.add('completed');
+      } else if (i === currentStep) {
+        step.classList.add('active');
+      }
+
+      content.style.display = i === currentStep ? 'block' : 'none';
+    }
+
+    // 更新连接线
+    for (let i = 1; i <= 2; i++) {
+      const connector = document.getElementById('connector' + i);
+      connector.classList.remove('active', 'completed');
+      if (i < currentStep) {
+        connector.classList.add('completed');
+      } else if (i === currentStep) {
+        connector.classList.add('active');
+      }
+    }
+
+    // 更新按钮
+    const prevBtn = document.getElementById('modalPrevBtn');
+    const nextBtn = document.getElementById('modalNextBtn');
+
+    prevBtn.style.display = currentStep > 1 ? 'inline-flex' : 'none';
+
+    if (currentStep === 3) {
+      nextBtn.textContent = '确认关联';
+    } else {
+      nextBtn.textContent = '下一步';
+    }
+  }
+
+  function nextStep() {
+    if (currentStep === 1) {
+      if (!selectedCoupon) {
+        showToast('请先选择一张活动卡券', 'warning');
+        return;
+      }
+      currentStep = 2;
+      renderStores(stores);
+    } else if (currentStep === 2) {
+      if (selectedStores.length === 0) {
+        showToast('请至少选择一个品牌门店', 'warning');
+        return;
+      }
+      currentStep = 3;
+      updateConfirmInfo();
+    } else if (currentStep === 3) {
+      confirmBrandStore();
+      return;
+    }
+    updateSteps();
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      updateSteps();
+    }
+  }
+
+  // ========== 渲染卡券列表 ==========
+  function renderCoupons(list) {
+    const container = document.getElementById('couponList');
+    container.innerHTML = list.map(c => `
+      <div class="selection-item ${selectedCoupon && selectedCoupon.id === c.id ? 'selected' : ''}"
+           onclick="selectCoupon(${c.id})">
+        <div class="checkbox ${selectedCoupon && selectedCoupon.id === c.id ? 'checked' : ''}"></div>
+        <div class="selection-item-info">
+          <div class="selection-item-name">${c.name}</div>
+          <div class="selection-item-desc">${c.desc}</div>
+        </div>
+        <span class="selection-item-tag">${c.type}</span>
+      </div>
+    `).join('');
+  }
+
+  function selectCoupon(id) {
+    selectedCoupon = coupons.find(c => c.id === id);
+    renderCoupons(coupons);
+  }
+
+  function filterCoupons(keyword) {
+    const filtered = coupons.filter(c =>
+      c.name.includes(keyword) || c.desc.includes(keyword)
+    );
+    renderCoupons(filtered);
+  }
+
+  // ========== 渲染门店列表 ==========
+  function renderStores(list) {
+    const container = document.getElementById('storeList');
+    container.innerHTML = list.map(s => `
+      <div class="selection-item ${selectedStores.find(x => x.id === s.id) ? 'selected' : ''}"
+           onclick="toggleStore(${s.id})">
+        <div class="checkbox ${selectedStores.find(x => x.id === s.id) ? 'checked' : ''}"></div>
+        <div class="selection-item-info">
+          <div class="selection-item-name">${s.name}</div>
+          <div class="selection-item-desc">${s.address}</div>
+        </div>
+        <span class="selection-item-tag">${s.brand}</span>
+      </div>
+    `).join('');
+  }
+
+  function toggleStore(id) {
+    const index = selectedStores.findIndex(s => s.id === id);
+    if (index > -1) {
+      selectedStores.splice(index, 1);
+    } else {
+      selectedStores.push(stores.find(s => s.id === id));
+    }
+    renderStores(stores);
+  }
+
+  function filterStores(keyword) {
+    const filtered = stores.filter(s =>
+      s.name.includes(keyword) || s.brand.includes(keyword) || s.address.includes(keyword)
+    );
+    renderStores(filtered);
+  }
+
+  // ========== 确认信息 ==========
+  function updateConfirmInfo() {
+    // 按品牌分组
+    const brandMap = {};
+    selectedStores.forEach(s => {
+      if (!brandMap[s.brand]) {
+        brandMap[s.brand] = { brand: s.brand, stores: [], storeCount: s.storeCount };
+      }
+      brandMap[s.brand].stores.push(s);
+    });
+
+    const brands = Object.values(brandMap);
+    const brandNames = brands.map(b => b.brand).join('、');
+
+    document.getElementById('confirmBrandName').textContent = brandNames;
+    document.getElementById('confirmCoupon').textContent = selectedCoupon ? selectedCoupon.name : '—';
+    document.getElementById('confirmBrand').textContent = brandNames;
+    document.getElementById('confirmStoreCount').textContent = selectedStores.length + ' 家门店';
+  }
+
+  // ========== 确认关联 ==========
+  function confirmBrandStore() {
+    // 按品牌分组生成核销点
+    const brandMap = {};
+    selectedStores.forEach(s => {
+      if (!brandMap[s.brand]) {
+        brandMap[s.brand] = { brand: s.brand, stores: [], storeCount: s.storeCount };
+      }
+      brandMap[s.brand].stores.push(s);
+    });
+
+    Object.values(brandMap).forEach(b => {
+      // 检查是否已存在
+      const exists = brandStorePoints.find(p => p.brand === b.brand && p.coupon.id === selectedCoupon.id);
+      if (!exists) {
+        brandStorePoints.push({
+          id: Date.now() + Math.random(),
+          brand: b.brand,
+          coupon: selectedCoupon,
+          storeCount: b.stores.length,
+          totalStores: b.storeCount,
+          stores: b.stores,
+          createTime: new Date().toLocaleString(),
+        });
+      }
+    });
+
+    renderBrandStoreList();
+    closeBrandStoreModal();
+    showToast('品牌门店核销点关联成功！');
+  }
+
+  // ========== 渲染品牌门店核销点列表 ==========
+  function renderBrandStoreList() {
+    const container = document.getElementById('brandStoreList');
+    const countEl = document.getElementById('brandStoreCount');
+    countEl.textContent = `(${brandStorePoints.length}个)`;
+
+    if (brandStorePoints.length === 0) {
+      container.innerHTML = '<div class="empty-brand">暂无关联的品牌门店核销点，请点击上方"关联品牌门店核销点"按钮添加</div>';
+      return;
+    }
+
+    const brandIcons = {
+      '永辉超市': '🛒',
+      '711': '🏪',
+      '美宜佳': '🏬',
+    };
+
+    container.innerHTML = brandStorePoints.map(p => `
+      <div class="brand-store-card">
+        <div class="brand-store-info">
+          <div class="brand-logo">${brandIcons[p.brand] || '🏢'}</div>
+          <div class="brand-detail">
+            <div class="brand-name">${p.brand}</div>
+            <div class="brand-meta">
+              <span>关联卡券: ${p.coupon.name}</span>
+              <span>门店数: ${p.storeCount}家 (品牌共${p.totalStores}家)</span>
+              <span>创建时间: ${p.createTime}</span>
+            </div>
+          </div>
+        </div>
+        <div class="brand-store-actions">
+          <a class="action-link" onclick="viewBrandDetail('${p.brand}')">查看</a>
+          <button class="btn-danger-link" onclick="removeBrandStore(${p.id})">移除</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function removeBrandStore(id) {
+    brandStorePoints = brandStorePoints.filter(p => p.id !== id);
+    renderBrandStoreList();
+    showToast('已移除该品牌门店核销点');
+  }
+
+  function viewBrandDetail(brand) {
+    const point = brandStorePoints.find(p => p.brand === brand);
+    if (point) {
+      const storeNames = point.stores.map(s => s.name).join('\n');
+      alert(`品牌: ${point.brand}\n关联卡券: ${point.coupon.name}\n门店数: ${point.storeCount}家\n\n门店列表:\n${storeNames}`);
+    }
+  }
+
+  // ========== Toast ==========
+  function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    const icon = toast.querySelector('.toast-icon');
+    const text = document.getElementById('toastText');
+
+    text.textContent = message;
+
+    if (type === 'warning') {
+      icon.textContent = '⚠';
+      icon.style.color = '#faad14';
+    } else {
+      icon.textContent = '✓';
+      icon.style.color = '#52c41a';
+    }
+
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2500);
+  }
+
+  // 初始化
+  renderCoupons(coupons);
+</script>
+</body>
+</html>
